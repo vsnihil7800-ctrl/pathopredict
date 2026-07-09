@@ -35,6 +35,8 @@ export const createPrediction = async (req: AuthenticatedRequest, res: Response)
         severity,
         duration,
         model_name: modelName || "Random Forest",
+      }, {
+        timeout: 60000,
       });
     } catch (mlErr: any) {
       console.error('Failed to communicate with ML service:', mlErr.message);
