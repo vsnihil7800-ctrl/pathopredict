@@ -1,0 +1,137 @@
+{
+  "Common Cold": [
+    "Runny nose",
+    "Congestion",
+    "Cough",
+    "Sore throat",
+    "Sneezing",
+    "Fatigue",
+    "Body aches"
+  ],
+  "Influenza (Flu)": [
+    "Fever",
+    "Cough",
+    "Sore throat",
+    "Muscle aches",
+    "Fatigue",
+    "Chills",
+    "Body aches",
+    "Sweating",
+    "Headache"
+  ],
+  "Pneumonia": [
+    "Fever",
+    "Cough",
+    "Shortness of breath",
+    "Fatigue",
+    "Chest tightness",
+    "Chills"
+  ],
+  "Covid-19": [
+    "Fever",
+    "Cough",
+    "Shortness of breath",
+    "Loss of taste or smell",
+    "Fatigue",
+    "Muscle aches",
+    "Sore throat",
+    "Headache"
+  ],
+  "Strep Throat": [
+    "Sore throat",
+    "Fever",
+    "Headache",
+    "Nausea",
+    "Vomiting"
+  ],
+  "Migraine": [
+    "Headache",
+    "Nausea",
+    "Vomiting",
+    "Blurry vision",
+    "Dizziness"
+  ],
+  "Tension Headache": [
+    "Headache",
+    "Muscle aches",
+    "Fatigue"
+  ],
+  "Food Poisoning": [
+    "Nausea",
+    "Vomiting",
+    "Diarrhea",
+    "Abdominal pain",
+    "Loss of appetite",
+    "Fever"
+  ],
+  "Gastroenteritis (Stomach Flu)": [
+    "Nausea",
+    "Vomiting",
+    "Diarrhea",
+    "Abdominal pain",
+    "Fever",
+    "Headache",
+    "Muscle aches"
+  ],
+  "Urinary Tract Infection (UTI)": [
+    "Dysuria (painful urination)",
+    "Urinary frequency",
+    "Abdominal pain",
+    "Fever"
+  ],
+  "Asthma": [
+    "Cough",
+    "Shortness of breath",
+    "Wheezing",
+    "Chest tightness"
+  ],
+  "Allergic Rhinitis (Allergies)": [
+    "Runny nose",
+    "Congestion",
+    "Sneezing",
+    "Itchy eyes",
+    "Sore throat"
+  ],
+  "Diabetes (Type 2)": [
+    "Increased thirst",
+    "Frequent urination (polyuria)",
+    "Fatigue",
+    "Blurry vision",
+    "Dizziness"
+  ],
+  "Hypertension (High Blood Pressure)": [
+    "Headache",
+    "Blurry vision",
+    "Dizziness",
+    "High blood pressure"
+  ],
+  "Appendicitis": [
+    "Abdominal pain",
+    "Nausea",
+    "Vomiting",
+    "Fever",
+    "Loss of appetite"
+  ],
+  "Malaria": [
+    "Fever",
+    "Chills",
+    "Sweating",
+    "Headache",
+    "Muscle aches",
+    "Fatigue"
+  ],
+  "Dengue Fever": [
+    "Fever",
+    "Joint pain",
+    "Headache",
+    "Muscle aches",
+    "Rash",
+    "Fatigue"
+  ],
+  "Anemia": [
+    "Fatigue",
+    "Dizziness",
+    "Headache",
+    "Shortness of breath"
+  ]
+}

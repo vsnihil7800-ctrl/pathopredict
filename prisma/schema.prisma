@@ -1,0 +1,65 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                String       @id @default(uuid())
+  email             String       @unique
+  passwordHash      String
+  role              String       @default("USER") // USER or ADMIN
+  isVerified        Boolean      @default(false)
+  verificationToken String?
+  resetToken        String?
+  resetTokenExpiry  DateTime?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  predictions       Prediction[]
+}
+
+model Symptom {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  diseases  Disease[] @relation("DiseaseSymptoms")
+  createdAt DateTime  @default(now())
+}
+
+model Disease {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  description String    @default("Common medical condition.")
+  precautions Json      @default("[]") // Array of strings (precautions)
+  symptoms    Symptom[] @relation("DiseaseSymptoms")
+  createdAt   DateTime  @default(now())
+}
+
+model Prediction {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  symptoms    Json     // Array of symptom names queried
+  age         Int
+  gender      String   // MALE, FEMALE, OTHER
+  severity    Int      // 1 to 10
+  duration    Int      // in days
+  results     Json     // Predicted diseases and probabilities
+  explanation Json     // Feature contribution weights (XAI)
+  modelUsed   String   // Model used e.g. "Random Forest"
+  createdAt   DateTime @default(now())
+}
+
+model ModelMetrics {
+  id              String   @id @default(uuid())
+  modelName       String   @unique
+  accuracy        Float
+  precision       Float
+  recall          Float
+  f1Score         Float
+  confusionMatrix Json
+  isActive        Boolean  @default(false)
+  trainedAt       DateTime @default(now())
+}

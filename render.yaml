@@ -1,0 +1,44 @@
+services:
+  # 1. FastAPI Machine Learning Service
+  - type: web
+    name: pathopredict-ml
+    env: docker
+    dockerContext: .
+    dockerfilePath: ml-service/Dockerfile
+    plan: free
+
+  # 2. Express Backend API Server
+  - type: web
+    name: pathopredict-backend
+    env: node
+    plan: free
+    buildCommand: npm install && npx prisma generate --schema=../prisma/schema.prisma && npm run build --workspace=backend
+    startCommand: npm run start --workspace=backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: DATABASE_URL
+        sync: false # User will provide Neon database pooled URL
+      - key: JWT_ACCESS_SECRET
+        generateValue: true # Render automatically generates a secure key
+      - key: JWT_REFRESH_SECRET
+        generateValue: true # Render automatically generates a secure key
+      - key: RESEND_API_KEY
+        sync: false # User will provide Resend key
+      - key: GOOGLE_CLIENT_ID
+        sync: false # User will provide Google client ID
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false # User will provide Google client secret
+      - key: ML_SERVICE_URL
+        fromService:
+          name: pathopredict-ml
+          type: web
+          property: host
+      - key: FRONTEND_URL
+        sync: false # User will provide Vercel deployment URL
+      - key: ADMIN_EMAIL
+        sync: false # User will provide secure Admin Email
+      - key: ADMIN_PASSWORD
+        sync: false # User will provide secure Admin Password
