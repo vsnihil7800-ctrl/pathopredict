@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 export const api = axios.create({
-  baseURL: '', // Handled by Vite server proxy to redirect /api to http://localhost:5000/api
+  baseURL: import.meta.env.VITE_API_URL || '',
+  // Handled by Vite server proxy locally, or VITE_API_URL in production
   withCredentials: true, // Send credentials (cookies) with requests
   headers: {
     'Content-Type': 'application/json',
